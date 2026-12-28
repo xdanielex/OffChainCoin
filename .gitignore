@@ -1,0 +1,20 @@
+# Secrets — never commit
+*.pem
+*.key
+*.enc
+coins.txt
+admin-token
+node-identity.json
+registry.db
+*.keystore
+*.jks
+private/
+data/
+# Build outputs
+build/
+.gradle/
+.cxx/
+*.apk
+*.so
+*.a
+__pycache__/

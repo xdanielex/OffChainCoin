@@ -1,0 +1,86 @@
+# OffChainCoin PQ validator — nginx reverse proxy with application-layer
+# DDoS guards. Replace node0.example.org with your domain, then:
+#   certbot --nginx -d node0.example.org
+#
+# The limit_req_zone / limit_conn_zone / proxy_cache_path directives
+# must live in the http {} context: put this whole file in
+# /etc/nginx/conf.d/ (included inside http) or copy the zone lines into
+# nginx.conf. See docs/DDOS-HARDENING.md for rationale and limits.
+#
+# Honest limit: these guards stop application-layer abuse (PQ-signing
+# CPU burn, slow-loris, request floods from a few IPs). They cannot
+# absorb a volumetric flood that saturates the instance link — that
+# needs upstream mitigation (AWS Shield / Cloudflare), see the doc.
+
+limit_req_zone  $binary_remote_addr zone=occ_sign:10m       rate=30r/m;
+limit_req_zone  $binary_remote_addr zone=occ_governance:10m rate=30r/m;
+limit_req_zone  $binary_remote_addr zone=occ_redeem:10m     rate=60r/m;
+limit_req_zone  $binary_remote_addr zone=occ_read:10m       rate=120r/m;
+limit_conn_zone $binary_remote_addr zone=occ_conn:10m;
+proxy_cache_path /var/cache/nginx/occ_servers levels=1:2
+                 keys_zone=occ_servers:1m max_size=10m inactive=60s;
+
+server {
+    listen 80;
+    server_name node0.example.org;
+
+    # Header/body/timeout guards (slow-loris, oversized payloads).
+    client_max_body_size 1m;
+    client_header_timeout 10s;
+    client_body_timeout 15s;
+    send_timeout 15s;
+    large_client_header_buffers 2 4k;
+    proxy_connect_timeout 3s;
+    proxy_read_timeout 15s;
+    proxy_send_timeout 15s;
+
+    location / {
+        limit_conn occ_conn 8;
+        proxy_pass http://127.0.0.1:8790;
+        proxy_set_header Host $host;
+        # Overwritten here, so the node can trust X-Real-IP from loopback.
+        # Behind Cloudflare, configure real_ip (CF-Connecting-IP) first,
+        # otherwise every client shares a Cloudflare edge IP budget.
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $remote_addr;
+    }
+
+    # Unauthenticated PQ-signing endpoints: tightest budget.
+    location = /handshake    { limit_req zone=occ_sign burst=5 nodelay; proxy_pass http://127.0.0.1:8790; proxy_set_header Host $host; proxy_set_header X-Real-IP $remote_addr; proxy_set_header X-Forwarded-For $remote_addr; }
+    location = /avvia_riscatto { limit_req zone=occ_sign burst=5 nodelay; proxy_pass http://127.0.0.1:8790; proxy_set_header Host $host; proxy_set_header X-Real-IP $remote_addr; proxy_set_header X-Forwarded-For $remote_addr; }
+
+    # Governance: PQ signature verification per request.
+    location /governance/ { limit_req zone=occ_governance burst=10 nodelay; proxy_pass http://127.0.0.1:8790; proxy_set_header Host $host; proxy_set_header X-Real-IP $remote_addr; proxy_set_header X-Forwarded-For $remote_addr; }
+
+    # Redemption quorum endpoints.
+    location = /prepare  { client_max_body_size 4m; limit_req zone=occ_redeem burst=10 nodelay; proxy_pass http://127.0.0.1:8790; proxy_set_header Host $host; proxy_set_header X-Real-IP $remote_addr; proxy_set_header X-Forwarded-For $remote_addr; }
+    location = /commit   { limit_req zone=occ_redeem burst=10 nodelay; proxy_pass http://127.0.0.1:8790; proxy_set_header Host $host; proxy_set_header X-Real-IP $remote_addr; proxy_set_header X-Forwarded-For $remote_addr; }
+    location = /abort    { client_max_body_size 4m; limit_req zone=occ_redeem burst=10 nodelay; proxy_pass http://127.0.0.1:8790; proxy_set_header Host $host; proxy_set_header X-Real-IP $remote_addr; proxy_set_header X-Forwarded-For $remote_addr; }
+    location = /riscatta { client_max_body_size 4m; limit_req zone=occ_redeem burst=10 nodelay; proxy_pass http://127.0.0.1:8790; proxy_set_header Host $host; proxy_set_header X-Real-IP $remote_addr; proxy_set_header X-Forwarded-For $remote_addr; }
+
+    # Validator table: read budget + 2s micro-cache with lock, so a
+    # /servers flood collapses to at most one origin hit per 2s.
+    # Trade-off: membership changes become visible up to ~2s late; the
+    # wallet stale-quorum recovery already handles that window.
+    location = /servers {
+        limit_req zone=occ_read burst=30 nodelay;
+        proxy_cache occ_servers;
+        proxy_cache_valid 200 2s;
+        proxy_cache_lock on;
+        proxy_cache_use_stale updating error timeout;
+        proxy_pass http://127.0.0.1:8790;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $remote_addr;
+    }
+    location = /health { limit_req zone=occ_read burst=30 nodelay; proxy_pass http://127.0.0.1:8790; proxy_set_header Host $host; proxy_set_header X-Real-IP $remote_addr; proxy_set_header X-Forwarded-For $remote_addr; }
+
+    # Admin is local-only: never reachable through the public proxy.
+    location /admin/ { deny all; return 403; }
+}
+# Firewall: open 80/443 only. Port 8790 stays on loopback.
+
+# NOTE (v40): live nodes installed before this hardening may still run
+# the certbot default site with NO limit_req/limit_conn and 60s proxy
+# timeouts. Apply this file (zones in http context) on each node;
+# server-side bounds in node.py are the second line, not a substitute.

@@ -87,6 +87,18 @@ anchor), and expect test coins with no monetary value.
 Phones without a usable TEE/StrongBox cannot take part in Bluetooth
 transfers; that exclusion is a deliberate security feature.
 
+## Bootstrap nodes
+
+The live network starts from these bootstrap validators. At launch
+there is exactly one; the table grows as new validators are admitted
+by governance. The wallet pins the genesis node and then follows the
+PQ-signed `/servers` table, so this list is for humans and candidate
+operators, not a trust shortcut.
+
+| Node | Bootstrap URL | Identity fingerprint | Operator | Status |
+|---|---|---|---|---|
+| node0 (genesis) | https://offchaincoin-node0.duckdns.org | `a29372c93c6e8da15f3947a7f748cb57` | Daniele Rufo | live |
+
 ## Run a validator node and ask for admission
 
 Requirements: a small Linux VPS (Ubuntu/Debian, x86_64 for the

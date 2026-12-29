@@ -1,4 +1,8 @@
-# OffChainCoin — offline digital cash, no blockchain
+# OffChainCoin: Offline Digital Cash with Quantum-Resistant Identity, Batch Signatures and Key Encapsulation
+
+*Offline digital cash, no blockchain — built to resist quantum
+computers: identity and confidentiality rest on two different
+quantum-hard problems, not on RSA or elliptic curves.*
 
 OffChainCoin is digital cash that lives in the pocket. Coins move hand
 to hand, offline, from phone to phone by Bluetooth, QR code or file —

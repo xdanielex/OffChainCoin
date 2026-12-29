@@ -17,5 +17,7 @@ the ones inside the signed wallet APK of the `wallet-v42` release
 The implementation sources are **not published** pending independent
 audit and a disclosure decision by the author. The primitives are
 unaudited; the loop KEM is not claimed to be a standardised
-post-quantum algorithm. All rights reserved pending a licence
-decision (see the repository README).
+post-quantum algorithm. Use is under the repository's
+source-available test licence (see `../LICENSE`): compiled libraries
+may be used only as part of the wallet or node built from this
+repository, for non-commercial testing.

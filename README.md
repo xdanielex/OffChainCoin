@@ -22,10 +22,12 @@ meant to be spent among people, not traded on markets.
 > external audit and written issuance rules. The honest limits below
 > are part of the design, not fine print.
 
-> **Licence:** © Daniele Rufo. **All rights reserved pending a licence
-> decision.** No licence is granted yet to use, copy, modify or
-> redistribute this code or these documents. A licence will be chosen
-> before any public release.
+> **Licence:** © Daniele Rufo, source-available for testing — see
+> [LICENSE](LICENSE). You may read, compile and run the wallet and a
+> validator node for non-commercial testing and request admission to
+> the test network. Commercial use and redistribution are not
+> permitted without written permission. This is not an open-source
+> licence; the native primitive sources are not published.
 
 ## What is in this repository
 

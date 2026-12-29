@@ -1,0 +1,63 @@
+OffChainCoin Source-Available Test Licence
+==========================================
+
+Copyright (c) 2026 Daniele Rufo. All rights reserved except as
+expressly granted below.
+
+This is a source-available test licence. It is NOT an open-source
+licence.
+
+1. Grant for testing and study
+------------------------------
+Subject to the conditions below, the author grants you a
+non-exclusive, non-transferable, royalty-free licence to:
+
+  a. read, study and copy the source code and documents in this
+     repository;
+  b. compile and run the wallet and the validator node for your own
+     non-commercial testing and evaluation;
+  c. run a validator node and request admission to the test network
+     through its governance process;
+  d. modify the code for your own non-commercial testing, and share
+     your modifications back with the author (for example as patches
+     or pull requests);
+  e. use the compiled native libraries in `native/` only as part of
+     the wallet or node built from this repository, under this same
+     licence. Their source code is not published and is not licensed.
+
+2. No commercial use
+--------------------
+You may NOT, without prior written permission from the author:
+
+  a. use this software, in whole or in part, for any commercial
+     purpose, including selling it, offering it as a paid service,
+     or using it to operate a payment system of monetary value;
+  b. redistribute the software or the compiled native libraries,
+     modified or not, except by linking to this repository;
+  c. remove or alter copyright, licence or attribution notices;
+  d. use the name "OffChainCoin" to present a different network,
+     coin or product as the original, or imply endorsement by the
+     author.
+
+3. Test system, no value
+------------------------
+OffChainCoin as published here is an unaudited research prototype
+and test system. Test coins have no monetary value and no promise
+of value. The cryptographic primitives have not been independently
+audited.
+
+4. No warranty
+--------------
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NON-INFRINGEMENT. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM THE USE OF THIS
+SOFTWARE.
+
+5. Ownership and future licensing
+---------------------------------
+The author retains all rights not expressly granted here and may
+offer the software under different terms in the future. A future
+change of terms does not revoke the rights granted above for copies
+obtained under this licence, as long as its conditions are respected.

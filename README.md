@@ -48,6 +48,16 @@ disclosure decision by the author; only the compiled libraries and
 the C API header are included. Everything else — wallet, node,
 protocol, governance — is readable source.
 
+## The wallet
+
+<p>
+  <img src="docs/images/home.svg" width="180" alt="Wallet home">
+  <img src="docs/images/bluetooth-send.svg" width="180" alt="Bluetooth send">
+  <img src="docs/images/bluetooth-receive.svg" width="180" alt="Bluetooth receive">
+  <img src="docs/images/export-coin.svg" width="180" alt="Export coin">
+  <img src="docs/images/payment-key.svg" width="180" alt="Payment key">
+</p>
+
 ## How it works, briefly
 
 - A coin is a bearer secret held by the wallet. Offline, the coin

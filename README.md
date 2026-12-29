@@ -173,7 +173,8 @@ by spender fees.
 ## Documents
 
 - [Paper (PDF)](docs/offchaincoin-zenodo-paper-2026-12-25.pdf) —
-  state-of-the-art snapshot, lack of audit stated.
+  state-of-the-art snapshot, lack of audit stated. Published on
+  Zenodo: DOI [10.5281/zenodo.25744600](https://doi.org/10.5281/zenodo.25744600).
 - [Architecture](docs/ARCHITECTURE.md) ·
   [Economics and governance](docs/ECONOMICS-GOVERNANCE.md) ·
   [Security and limits](docs/SECURITY-AND-LIMITS.md) ·

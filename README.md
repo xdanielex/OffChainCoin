@@ -76,13 +76,16 @@ protocol, governance — is readable source.
 
 ## Install the wallet (test system)
 
-The signed release APK is published as a GitHub Release asset of the
-development repository; a public download location will be announced
-with the public release of this showcase. Until then, treat any APK
-you receive as a test build: check its SHA-256 against the value
-published with it, install it over the previous version without
-uninstalling (uninstalling deletes the wallet and its hardware
-anchor), and expect test coins with no monetary value.
+The signed release APK is published as a GitHub Release asset of this
+repository. Use that APK to test on the live network: hardware
+attestation pins the official signing certificate, so a wallet you
+compile yourself from source, signed with a debug or personal key,
+cannot pass attestation on the live validators — it can only run
+against your own node. Treat the APK as a test build: check its
+SHA-256 against the value published with it, install it over the
+previous version without uninstalling (uninstalling deletes the
+wallet and its hardware anchor), and expect test coins with no
+monetary value.
 
 Phones without a usable TEE/StrongBox cannot take part in Bluetooth
 transfers; that exclusion is a deliberate security feature.
